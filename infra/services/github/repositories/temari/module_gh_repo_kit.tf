@@ -9,7 +9,10 @@ module "repository" {
     auto_init = false
   }
 
-  # Preserve the current unprotected state. Enable the standard ruleset per
-  # repository after reviewing its policy.
-  default_branch_ruleset = null
+  # The sole maintainer cannot approve their own pull requests.
+  default_branch_ruleset = {
+    required_approvals        = 0
+    require_code_owner_review = false
+    required_status_checks    = ["ci-gate"]
+  }
 }
