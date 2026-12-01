@@ -1,8 +1,3 @@
-resource "openai_mcp_tunnel" "personal_workspace" {
-  name        = "Personal Workspace"
-  description = "Personal Workspace"
-}
-
 resource "openai_mcp_tunnel" "reddit_mcp" {
   name        = "Reddit MCP"
   description = "Reddit MCP"
