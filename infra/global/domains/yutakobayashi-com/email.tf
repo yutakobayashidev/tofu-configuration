@@ -28,3 +28,10 @@ resource "cloudflare_email_sending_subdomain" "service" {
   zone_id = var.cloudflare_zone_id
   name    = "${each.key}.yutakobayashi.com"
 }
+
+# Personal mail sent as @yutakobayashi.com. Cloudflare creates the cf-bounce MX, SPF,
+# and DKIM records and the _dmarc record for the domain; they are not managed here.
+resource "cloudflare_email_sending_subdomain" "apex" {
+  zone_id = var.cloudflare_zone_id
+  name    = "yutakobayashi.com"
+}

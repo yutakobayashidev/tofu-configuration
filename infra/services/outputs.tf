@@ -83,3 +83,9 @@ output "mastodon_email_sending_token" {
   value       = cloudflare_api_token.mastodon_email_sending.value
   sensitive   = true
 }
+
+output "gmail_email_sending_token" {
+  description = "Cloudflare Email Sending API token for Gmail \"Send mail as\" SMTP"
+  value       = cloudflare_api_token.gmail_email_sending.value
+  sensitive   = true
+}
