@@ -120,21 +120,11 @@ module "restic_backup_token" {
   cloudflare_account_id = var.cloudflare_account_id
 }
 
-# Cloudflare R2 and bucket-scoped token for the LiveSync vault backup
-module "livesync_backup" {
+# Cloudflare R2 - ava-prod. Created in the dashboard on 2025-12-11 and imported as is;
+# no custom domain, public r2.dev access disabled, and no known consumer.
+module "ava_prod" {
   source                = "../modules/cloudflare-r2"
   cloudflare_account_id = var.cloudflare_account_id
-  r2_location           = "APAC"
-  bucket_name           = "livesync-backup"
+  r2_location           = "ENAM"
+  bucket_name           = "ava-prod"
 }
-
-module "livesync_backup_token" {
-  source                = "../modules/cloudflare-account-token"
-  project_name          = "homelab"
-  environment           = "prod"
-  token_name            = "livesync-backup-r2" # checkov:skip=CKV_SECRET_6:token_name_is_not_a_secret
-  bucket_name           = module.livesync_backup.bucket_name
-  cloudflare_account_id = var.cloudflare_account_id
-}
-
-

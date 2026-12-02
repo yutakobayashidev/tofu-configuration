@@ -118,6 +118,15 @@ locals {
       proxied = false
       type    = "TXT"
     }
+    # Published by Cloudflare Email Sending when the apex was onboarded. Mail sent as
+    # @yutakobayashi.dev from any server other than Cloudflare Email Sending fails it.
+    # rua is Cloudflare DMARC Management, enabled in the dashboard.
+    dmarc = {
+      content = "\"v=DMARC1; p=reject; rua=mailto:117f0e09916a457bba9eeb62939b224d@dmarc-reports.cloudflare.net;\""
+      name    = "_dmarc"
+      proxied = false
+      type    = "TXT"
+    }
   }
 }
 

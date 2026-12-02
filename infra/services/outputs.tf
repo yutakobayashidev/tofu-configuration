@@ -72,19 +72,6 @@ output "restic_backup_bucket_name" {
   value = module.restic_backup.bucket_name
 }
 
-output "livesync_backup_access_key_id" {
-  value = module.livesync_backup_token.access_key_id
-}
-
-output "livesync_backup_secret_access_key" {
-  value     = module.livesync_backup_token.secret_access_key
-  sensitive = true
-}
-
-output "livesync_backup_bucket_name" {
-  value = module.livesync_backup.bucket_name
-}
-
 output "gitea_email_sending_token" {
   description = "Cloudflare Email Sending API token for Gitea SMTP"
   value       = cloudflare_api_token.gitea_email_sending.value
@@ -94,5 +81,11 @@ output "gitea_email_sending_token" {
 output "mastodon_email_sending_token" {
   description = "Cloudflare Email Sending API token for Mastodon SMTP"
   value       = cloudflare_api_token.mastodon_email_sending.value
+  sensitive   = true
+}
+
+output "gmail_email_sending_token" {
+  description = "Cloudflare Email Sending API token for Gmail \"Send mail as\" SMTP"
+  value       = cloudflare_api_token.gmail_email_sending.value
   sensitive   = true
 }

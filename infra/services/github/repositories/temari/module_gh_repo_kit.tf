@@ -6,13 +6,13 @@ module "repository" {
   visibility  = "public"
 
   general = {
-    auto_init              = false
-    has_projects           = true
-    has_wiki               = true
-    allow_merge_commit     = true
-    allow_rebase_merge     = true
-    delete_branch_on_merge = false
+    auto_init = false
   }
 
-  default_branch_ruleset = null
+  # The sole maintainer cannot approve their own pull requests.
+  default_branch_ruleset = {
+    required_approvals        = 0
+    require_code_owner_review = false
+    required_status_checks    = ["ci-gate"]
+  }
 }

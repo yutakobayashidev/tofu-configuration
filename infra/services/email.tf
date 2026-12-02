@@ -36,3 +36,17 @@ resource "cloudflare_api_token" "mastodon_email_sending" {
     })
   }]
 }
+
+resource "cloudflare_api_token" "gmail_email_sending" {
+  name = "homelab-prod-gmail-email-sending"
+
+  policies = [{
+    effect = "allow"
+    permission_groups = [{
+      id = local.email_sending_permission_group_id
+    }]
+    resources = jsonencode({
+      "com.cloudflare.api.account.${var.cloudflare_account_id}" = "*"
+    })
+  }]
+}
