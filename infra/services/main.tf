@@ -119,3 +119,12 @@ module "restic_backup_token" {
   bucket_name           = module.restic_backup.bucket_name
   cloudflare_account_id = var.cloudflare_account_id
 }
+
+# Cloudflare R2 - ava-prod. Created in the dashboard on 2025-12-11 and imported as is;
+# no custom domain, public r2.dev access disabled, and no known consumer.
+module "ava_prod" {
+  source                = "../modules/cloudflare-r2"
+  cloudflare_account_id = var.cloudflare_account_id
+  r2_location           = "ENAM"
+  bucket_name           = "ava-prod"
+}
