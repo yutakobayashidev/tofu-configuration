@@ -1,0 +1,7 @@
+# Cloudflare object IDs that scripts/cloudflare-unmanaged should not report.
+# One ID per line, followed by the reason.
+
+# Budget alerts: the provider rejects billing_budget_alert until v5.30.0 (#61).
+21cc4c13a97e4fb5b0a400fa69fc7f16 Billing Budget Alert $1
+cbdeeef616d44ef197baa5c3b892d8ee Billing Budget Alert $5
+353f9d6e1727438cb70f431480e9d2ac Billing Budget Alert $20
