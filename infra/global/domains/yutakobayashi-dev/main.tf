@@ -118,6 +118,14 @@ locals {
       proxied = false
       type    = "TXT"
     }
+    # Published by Cloudflare Email Sending when the apex was onboarded. Mail sent as
+    # @yutakobayashi.dev from any server other than Cloudflare Email Sending fails it.
+    dmarc = {
+      content = "\"v=DMARC1; p=reject;\""
+      name    = "_dmarc"
+      proxied = false
+      type    = "TXT"
+    }
   }
 }
 
