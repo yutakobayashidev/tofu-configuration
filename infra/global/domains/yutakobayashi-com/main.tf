@@ -53,6 +53,13 @@ locals {
       proxied = true
       type    = "CNAME"
     }
+    id = {
+      comment = "Pocket ID on B450M-Pro4; ingress managed by dotnix"
+      content = "${cloudflare_zero_trust_tunnel_cloudflared.b450m_pro4.id}.cfargotunnel.com"
+      name    = "id"
+      proxied = true
+      type    = "CNAME"
+    }
     bluesky = {
       comment = "Bluesky"
       content = "\"did=did:plc:vbnh7xdksftiiad7b2la4jqe\""
@@ -95,6 +102,19 @@ locals {
     dmarc = {
       content = "\"v=DMARC1; p=none;\""
       name    = "_dmarc"
+      proxied = false
+      type    = "TXT"
+    }
+    # Cloudflare Email Sending published these when fedi. and git. were onboarded.
+    dmarc_fedi = {
+      content = "\"v=DMARC1; p=reject;\""
+      name    = "_dmarc.fedi"
+      proxied = false
+      type    = "TXT"
+    }
+    dmarc_git = {
+      content = "\"v=DMARC1; p=reject;\""
+      name    = "_dmarc.git"
       proxied = false
       type    = "TXT"
     }
