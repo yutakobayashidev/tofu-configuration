@@ -52,9 +52,6 @@ nix develop -c scripts/new-github-repository <name> "<description>" public
 # TFLint
 cd infra/global && tflint --init && tflint
 
-# Cloudflare objects missing from state (dashboard-created records, Email Sending domains, ...)
-nix develop -c op run --env-file=op.env -- scripts/cloudflare-unmanaged
-
 # Policy unit tests (from repository root)
 conftest verify --policy policy/terraform
 
