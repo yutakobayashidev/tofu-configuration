@@ -25,3 +25,13 @@ resource "cloudflare_email_routing_settings" "this" {
   zone_id            = var.cloudflare_zone_id
   support_subaddress = false
 }
+
+resource "cloudflare_bot_management" "this" {
+  zone_id    = var.cloudflare_zone_id
+  fight_mode = false
+}
+
+resource "cloudflare_total_tls" "this" {
+  zone_id = var.cloudflare_zone_id
+  enabled = false
+}
