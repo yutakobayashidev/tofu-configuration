@@ -8,7 +8,7 @@ OpenTofu configurations for managing cloud infrastructure.
 ## Architecture
 
 - **DigitalOcean**: Mastodon (future migration from Vultr), managed by OpenTofu
-- **Cloudflare**: DNS, Email Routing, Email Sending (Mastodon and Gitea send from their own subdomains), R2 (Mastodon media + Obsidian backup), API tokens, notification policies, response header transforms
+- **Cloudflare**: DNS, Email Routing, Email Sending (Mastodon and Gitea send from their own subdomains; personal mail from the yutakobayashi.com and yutakobayashi.dev apexes, with Gmail "Send mail as" using its own token), R2 (Mastodon media + Obsidian backup), API tokens, notification policies, response header transforms
 - **GitHub**: One OpenTofu root per repository using `zunoser/tfmodule-gh-repo-kit`, with state in Google Cloud Storage encrypted by Cloud KMS; see `docs/github-management.md`
 - **OpenAI**: Official provider; 162 resources imported (project, tunnels, memberships, settings, rate limits); see `docs/openai-import.md`. Home Assistant and Grafana tunnels are declared separately; see `docs/home-assistant-mcp.md` and `docs/grafana-mcp.md`
 
