@@ -1,8 +1,9 @@
-# Zone-level settings, declared at their current values so dashboard changes show up in plan.
+# Zone-level settings. Both domains use Cloudflare Registrar, which publishes the
+# DNSSEC DS record at the registry automatically.
 
 resource "cloudflare_zone_dnssec" "this" {
   zone_id = var.cloudflare_zone_id
-  status  = "disabled"
+  status  = "active"
 }
 
 resource "cloudflare_tiered_cache" "this" {
