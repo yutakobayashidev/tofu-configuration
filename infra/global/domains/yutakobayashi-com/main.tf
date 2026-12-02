@@ -99,8 +99,9 @@ locals {
       ttl     = 3600
       type    = "TXT"
     }
+    # rua is Cloudflare DMARC Management, enabled in the dashboard.
     dmarc = {
-      content = "\"v=DMARC1; p=none;\""
+      content = "\"v=DMARC1; p=none; rua=mailto:ace1a5fb77eb4ce0a70e8f5d47dcff27@dmarc-reports.cloudflare.net;\""
       name    = "_dmarc"
       proxied = false
       type    = "TXT"
