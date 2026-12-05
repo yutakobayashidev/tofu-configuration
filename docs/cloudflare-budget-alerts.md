@@ -1,13 +1,11 @@
 # Cloudflare Budget Alerts
 
-Cloudflare budget alerts are managed through the Cloudflare Alerting API, not
-OpenTofu.
-
-The Cloudflare provider used by this repository supports
-`cloudflare_notification_policy` for `billing_usage_alert`, but it does not
-currently expose `billing_budget_alert` or the required
-`total_spend_dollars` filter. Keep these alerts API-managed until the provider
-schema supports both fields.
+Cloudflare budget alerts are managed with OpenTofu as
+`cloudflare_notification_policy.billing_budget` in
+`infra/global/notification_policies.tf`. Provider 5.30.0 added the
+`billing_budget_alert` alert type and the `total_spend_dollars` filter; the
+three policies below were created through the Alerting API on 2026-06-22 and
+imported on 2026-12-05 without changes.
 
 ## Managed Alerts
 
@@ -88,18 +86,9 @@ curl -fsS \
 
 ## Update
 
-Use the Cloudflare dashboard at **Manage Account > Billing > Billable Usage >
-Budget alerts**, or update the policy through the Alerting API.
-
-When updating through the API, keep the same `billing_budget_alert` alert type
-and set `filters.total_spend_dollars` to the desired threshold.
-
-## Migration To OpenTofu
-
-When the Cloudflare provider supports `billing_budget_alert` and
-`total_spend_dollars`, move these policies into
-`infra/global/notification_policies.tf` and import the existing policy IDs into
-state.
+Change the threshold or recipients in `infra/global/notification_policies.tf`
+and apply. Edits in the dashboard (**Manage Account > Billing > Billable Usage >
+Budget alerts**) are reverted by the next apply.
 
 Relevant Cloudflare docs:
 
