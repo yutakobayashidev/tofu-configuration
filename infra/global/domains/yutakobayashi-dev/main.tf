@@ -11,13 +11,13 @@ locals {
   records = {
     notes = {
       content = "192.0.2.1"
-      name    = "notes"
+      name    = "notes.yutakobayashi.dev"
       proxied = true
       type    = "A"
     }
     www = {
       content = "192.0.2.1"
-      name    = "www"
+      name    = "www.yutakobayashi.dev"
       proxied = true
       type    = "A"
     }
@@ -39,13 +39,13 @@ locals {
     }
     chatbot = {
       content = "cname.vercel-dns.com"
-      name    = "chatbot"
+      name    = "chatbot.yutakobayashi.dev"
       proxied = false
       type    = "CNAME"
     }
     discord = {
       content = "dh=93c3c3ec6efe8ca5c32cbfa2e0ebcc8d51eb8227"
-      name    = "_discord"
+      name    = "_discord.yutakobayashi.dev"
       proxied = false
       type    = "TXT"
     }
@@ -75,13 +75,13 @@ locals {
     }
     blockly = {
       content = "blockly-bot.pages.dev"
-      name    = "blockly"
+      name    = "blockly.yutakobayashi.dev"
       proxied = true
       type    = "CNAME"
     }
     studio = {
       content = "studio-crh.pages.dev"
-      name    = "studio"
+      name    = "studio.yutakobayashi.dev"
       proxied = true
       type    = "CNAME"
     }
@@ -108,7 +108,7 @@ locals {
     }
     cloudflare_dkim = {
       content = "\"v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78k\" \"m4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB\""
-      name    = "cf2024-1._domainkey"
+      name    = "cf2024-1._domainkey.yutakobayashi.dev"
       proxied = false
       type    = "TXT"
     }
@@ -123,7 +123,7 @@ locals {
     # rua is Cloudflare DMARC Management, enabled in the dashboard.
     dmarc = {
       content = "\"v=DMARC1; p=reject; rua=mailto:117f0e09916a457bba9eeb62939b224d@dmarc-reports.cloudflare.net;\""
-      name    = "_dmarc"
+      name    = "_dmarc.yutakobayashi.dev"
       proxied = false
       type    = "TXT"
     }
