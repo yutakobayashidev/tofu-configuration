@@ -2,10 +2,10 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.opentofu.org/cloudflare/cloudflare" {
-  version     = "5.28.1"
+  version     = "5.30.0"
   constraints = "~> 5.18"
   hashes = [
-    "h1:H3+VcX0E7O5duFi/uPBjT4YsV6wTFsy64QQ8MZXCuNY=",
+    "h1:Ssaum+IbFTEnOEHj4u2/Y5KycBBgwTQyIcNmpzwtf6U=",
   ]
 }
 
