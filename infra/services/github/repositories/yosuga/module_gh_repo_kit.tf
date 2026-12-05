@@ -1,7 +1,7 @@
 module "repository" {
   source = "git::https://github.com/zunoser/tfmodule-gh-repo-kit.git?ref=f438c079c02f87cce96f10a5edf7907e596f3f44"
 
-  name        = "tansu"
+  name        = "yosuga"
   description = "A minimal Android app that turns business-card photos in a folder into vCard/CSV, using ChatGPT plan sign-in or an OpenAI-compatible API."
   visibility  = "public"
 
