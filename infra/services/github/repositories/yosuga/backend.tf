@@ -3,7 +3,7 @@ terraform {
   # Identity Federation; see docs/gcp-github-app-signing.md.
   backend "gcs" {
     bucket = "yuta-gh-signer-github-tfstate"
-    prefix = "repositories/tansu"
+    prefix = "repositories/yosuga"
   }
 
   encryption {

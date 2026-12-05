@@ -1,4 +1,4 @@
-# Releases are signed APKs on GitHub Releases (tansu docs/adr/0020). The signing
+# Releases are signed APKs on GitHub Releases (yosuga docs/adr/0020). The signing
 # key lives in the `release` environment, so a job reads it only after the owner
 # approves the run, and only when the run was started by a `v*` tag.
 data "github_user" "owner" {
