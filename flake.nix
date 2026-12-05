@@ -140,16 +140,17 @@
               conftest
               jq
               (opentofu.withPlugins (p: [
-                # nixpkgs ships 5.27.0, which plans an update for every dns_record whose
-                # state lacks include_shadow_metadata (fixed in 5.28.0). Switch back to
-                # p.cloudflare_cloudflare once nixpkgs ships >= 5.28.
+                # Built from source because nixpkgs lags behind: 5.28.0 fixed spurious
+                # dns_record updates, and 5.30.0 adds billing_budget_alert to
+                # notification_policy (#61). Switch back to p.cloudflare_cloudflare once
+                # nixpkgs ships >= 5.30.
                 (mkProvider {
                   mkProviderGoModule = pkgs.buildGo127Module;
                   owner = "cloudflare";
                   repo = "terraform-provider-cloudflare";
-                  rev = "v5.28.1";
-                  hash = "sha256-u/jcdMNh/+Jm/jJ7YBZronwUvNRLoZUJZdzS1kF/2O0=";
-                  vendorHash = "sha256-IakHMXfSiIazr2sPSugOc/+2JQ7wh2rUcY0hYJYf6Eg=";
+                  rev = "v5.30.0";
+                  hash = "sha256-w/1x9WJJWg5cs7zlIqgd3R9vr4h1Ff+jCZ4grz0YE7k=";
+                  vendorHash = "sha256-bQzew8xrfhgQZ6hotcoyoy6b95DW77Sy3gIXk86K4nM=";
                   spdx = "Apache-2.0";
                   homepage = "https://registry.terraform.io/providers/cloudflare/cloudflare";
                   provider-source-address = "registry.opentofu.org/cloudflare/cloudflare";
