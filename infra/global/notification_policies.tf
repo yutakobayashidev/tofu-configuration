@@ -183,13 +183,9 @@ resource "cloudflare_notification_policy" "billing_usage" {
   }
 }
 
-# Account-wide usage-based spend budget alerts. Previously managed through the
-# Alerting API because the provider rejected billing_budget_alert and the
-# total_spend_dollars filter (see docs/cloudflare-budget-alerts.md).
-#
-# BLOCKED: this resource fails `tofu validate` on provider v5.28.1/v5.29.0.
-# Unblock once billing_budget_alert is supported (issue #7438, expected v5.30.0),
-# then import the existing policies as described in docs/cloudflare-budget-alerts.md.
+# Account-wide usage-based spend budget alerts. Created through the Alerting API
+# before the provider supported billing_budget_alert (5.30.0), then imported; see
+# docs/cloudflare-budget-alerts.md.
 resource "cloudflare_notification_policy" "billing_budget" {
   for_each = {
     "1" = {

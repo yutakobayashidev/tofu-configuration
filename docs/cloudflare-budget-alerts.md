@@ -1,13 +1,11 @@
 # Cloudflare Budget Alerts
 
-Cloudflare budget alerts are managed through the Cloudflare Alerting API, not
-OpenTofu.
-
-The Cloudflare provider used by this repository supports
-`cloudflare_notification_policy` for `billing_usage_alert`, but it does not
-currently expose `billing_budget_alert` or the required
-`total_spend_dollars` filter. Keep these alerts API-managed until the provider
-schema supports both fields.
+Cloudflare budget alerts are managed with OpenTofu as
+`cloudflare_notification_policy.billing_budget` in
+`infra/global/notification_policies.tf`. Provider 5.30.0 added the
+`billing_budget_alert` alert type and the `total_spend_dollars` filter; the
+three policies below were created through the Alerting API on 2026-06-22 and
+imported on 2026-12-05 without changes.
 
 ## Managed Alerts
 
@@ -88,34 +86,9 @@ curl -fsS \
 
 ## Update
 
-Use the Cloudflare dashboard at **Manage Account > Billing > Billable Usage >
-Budget alerts**, or update the policy through the Alerting API.
-
-When updating through the API, keep the same `billing_budget_alert` alert type
-and set `filters.total_spend_dollars` to the desired threshold.
-
-## Migration To OpenTofu
-
-`cloudflare_notification_policy.billing_budget` in
-`infra/global/notification_policies.tf` declares these three policies. It is
-blocked until the provider supports `billing_budget_alert` and the
-`total_spend_dollars` filter
-(cloudflare/terraform-provider-cloudflare#7438, expected in v5.30.0). The
-resource fails `tofu validate` on v5.28.1/v5.29.0, so this is held in a draft
-PR until the release lands.
-
-Once the provider release is available:
-
-1. `tofu -chdir=infra/global init -upgrade`
-2. Import each existing policy (import ID is `<account_id>/<policy_id>`):
-
-   ```sh
-   tofu -chdir=infra/global import 'cloudflare_notification_policy.billing_budget["1"]' '<account_id>/21cc4c13a97e4fb5b0a400fa69fc7f16'
-   tofu -chdir=infra/global import 'cloudflare_notification_policy.billing_budget["5"]' '<account_id>/cbdeeef616d44ef197baa5c3b892d8ee'
-   tofu -chdir=infra/global import 'cloudflare_notification_policy.billing_budget["20"]' '<account_id>/353f9d6e1727438cb70f431480e9d2ac'
-   ```
-
-3. `tofu -chdir=infra/global plan` should show no diff, then `apply`.
+Change the threshold or recipients in `infra/global/notification_policies.tf`
+and apply. Edits in the dashboard (**Manage Account > Billing > Billable Usage >
+Budget alerts**) are reverted by the next apply.
 
 Relevant Cloudflare docs:
 
