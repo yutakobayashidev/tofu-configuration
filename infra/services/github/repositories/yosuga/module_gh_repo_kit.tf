@@ -2,8 +2,25 @@ module "repository" {
   source = "git::https://github.com/zunoser/tfmodule-gh-repo-kit.git?ref=f438c079c02f87cce96f10a5edf7907e596f3f44"
 
   name        = "yosuga"
-  description = "A minimal Android app that turns business-card photos in a folder into vCard/CSV, using ChatGPT plan sign-in or an OpenAI-compatible API."
+  description = "Turn business-card photos into contacts on Android, with your ChatGPT plan or any OpenAI-compatible API. Review before saving, sync to CardDAV, export vCard and CSV."
   visibility  = "public"
+
+  general = {
+    topics = [
+      "android",
+      "android-app",
+      "kotlin",
+      "jetpack-compose",
+      "business-card",
+      "business-card-scanner",
+      "contacts",
+      "vcard",
+      "carddav",
+      "llm",
+      "openai",
+      "obtainium",
+    ]
+  }
 
   # main accepts changes only through pull requests that pass ci-gate, the
   # aggregate job of the repository's CI workflow. The sole owner cannot
