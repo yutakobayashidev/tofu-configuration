@@ -1,5 +1,5 @@
 module "repository" {
-  source = "git::https://github.com/zunoser/tfmodule-gh-repo-kit.git?ref=f438c079c02f87cce96f10a5edf7907e596f3f44"
+  source = "git::https://github.com/zunoser/tfmodule-gh-repo-kit.git?ref=62f84bd600fa8ebca4aa2ee8fbcfaf49256904e8"
 
   name        = "yosuga"
   description = "Turn business-card photos into contacts on Android, with your ChatGPT plan or any OpenAI-compatible API. Review before saving, sync to CardDAV, export vCard and CSV."
