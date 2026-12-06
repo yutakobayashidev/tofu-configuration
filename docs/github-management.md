@@ -67,7 +67,7 @@ approval is required. Their owner still pushes to `main`, so
 `admin_bypass = true` lets repository admins bypass the ruleset. Neither
 requires an up-to-date branch, because several update pull requests arrive
 each day and each merge would rebuild the others. Both roots pin the module
-to the head commit of zunoser/tfmodule-gh-repo-kit#7, which adds these
+to the head commit of zunoser/tfmodule-gh-repo-kit#4, which adds these
 inputs.
 
 Archived repositories (`grafanaconf`, `daily-report`) are not managed: the
