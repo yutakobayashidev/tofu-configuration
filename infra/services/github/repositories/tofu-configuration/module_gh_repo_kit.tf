@@ -1,5 +1,5 @@
 module "repository" {
-  source = "git::https://github.com/zunoser/tfmodule-gh-repo-kit.git?ref=f438c079c02f87cce96f10a5edf7907e596f3f44"
+  source = "git::https://github.com/zunoser/tfmodule-gh-repo-kit.git?ref=62f84bd600fa8ebca4aa2ee8fbcfaf49256904e8"
 
   name        = "tofu-configuration"
   description = "OpenTofu configuration for cloud infrastructure"
@@ -19,10 +19,12 @@ module "repository" {
   # Changes to main go through pull requests that pass plan-gate, the aggregate
   # job of the github-plan workflow, so CI apply runs only on planned commits.
   # The sole owner cannot approve their own pull requests, so no approval is
-  # required.
+  # required. The plan on a pull request is what gets applied after the merge,
+  # so it has to be made against the latest main.
   default_branch_ruleset = {
     required_approvals        = 0
     require_code_owner_review = false
     required_status_checks    = ["plan-gate"]
+    require_up_to_date_branch = true
   }
 }

@@ -60,6 +60,10 @@ github-plan runs on every pull request so that `plan-gate` always reports. The
 ruleset has no bypass actors, so direct pushes to `main` are rejected for
 everyone. It prepares for CI that applies only commits merged to `main`.
 
+The module no longer requires an up-to-date branch by default. This root sets
+`require_up_to_date_branch = true`: the plan made on a pull request is what CI
+applies after the merge, so it must be made against the latest `main`.
+
 `dotnix` and `nur-packages` allow auto-merge and require status checks on
 `main`, so that pull requests from their update bots merge only after CI:
 `build-gate` for dotnix, `tests` and `gha-lint / lint` for nur-packages. No
