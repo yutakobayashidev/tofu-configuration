@@ -60,6 +60,16 @@ github-plan runs on every pull request so that `plan-gate` always reports. The
 ruleset has no bypass actors, so direct pushes to `main` are rejected for
 everyone. It prepares for CI that applies only commits merged to `main`.
 
+`dotnix` and `nur-packages` allow auto-merge and require status checks on
+`main`, so that pull requests from their update bots merge only after CI:
+`build-gate` for dotnix, `tests` and `gha-lint / lint` for nur-packages. No
+approval is required. Their owner still pushes to `main`, so
+`admin_bypass = true` lets repository admins bypass the ruleset. Neither
+requires an up-to-date branch, because several update pull requests arrive
+each day and each merge would rebuild the others. Both roots pin the module
+to the head commit of zunoser/tfmodule-gh-repo-kit#7, which adds these
+inputs.
+
 Archived repositories (`grafanaconf`, `daily-report`) are not managed: the
 GitHub provider cannot read vulnerability alerts on an archived repository.
 
