@@ -1,5 +1,5 @@
 module "repository" {
-  source = "git::https://github.com/zunoser/tfmodule-gh-repo-kit.git?ref=f438c079c02f87cce96f10a5edf7907e596f3f44"
+  source = "git::https://github.com/zunoser/tfmodule-gh-repo-kit.git?ref=62f84bd600fa8ebca4aa2ee8fbcfaf49256904e8"
 
   name        = "dotnix"
   description = ""
@@ -14,9 +14,20 @@ module "repository" {
     has_wiki           = true
     allow_merge_commit = true
     allow_rebase_merge = true
+
+    # The flake input updater reserves the merge with `gh pr merge --auto`.
+    allow_auto_merge = true
   }
 
-  # Preserve the current unprotected state. Enable the standard ruleset per
-  # repository after reviewing its policy.
-  default_branch_ruleset = null
+  # Flake input updates merge only after build-gate, the aggregate job of the
+  # nix-build workflow, has passed. Without a required check, `--auto` merged
+  # them at once, unbuilt. The owner still pushes to main, so admins bypass
+  # the ruleset. Several update pull requests arrive each day; requiring an
+  # up-to-date branch would rebuild all of them after every merge.
+  default_branch_ruleset = {
+    required_approvals        = 0
+    require_code_owner_review = false
+    required_status_checks    = ["build-gate"]
+    admin_bypass              = true
+  }
 }
