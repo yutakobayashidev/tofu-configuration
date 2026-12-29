@@ -3,17 +3,23 @@
 Cloudflare budget alerts are managed with OpenTofu as
 `cloudflare_notification_policy.billing_budget` in
 `infra/global/notification_policies.tf`. Provider 5.30.0 added the
-`billing_budget_alert` alert type and the `total_spend_dollars` filter; the
-three policies below were created through the Alerting API on 2026-06-22 and
-imported on 2026-12-05 without changes.
+`billing_budget_alert` alert type and the `total_spend_dollars` filter.
 
-## Managed Alerts
+## Managed Alert
 
-| Name                       | Threshold | Policy ID                          | Recipient               |
-| -------------------------- | --------- | ---------------------------------- | ----------------------- |
-| Billing Budget Alert $1    | $1        | `21cc4c13a97e4fb5b0a400fa69fc7f16` | `hi@yutakobayashi.com` |
-| Billing Budget Alert $5    | $5        | `cbdeeef616d44ef197baa5c3b892d8ee` | `hi@yutakobayashi.com` |
-| Billing Budget Alert $20   | $20       | `353f9d6e1727438cb70f431480e9d2ac` | `hi@yutakobayashi.com` |
+| Name                 | Thresholds             | Policy ID                          | Recipient              |
+| -------------------- | ---------------------- | ---------------------------------- | ---------------------- |
+| Billing Budget Alert | $1, $5, $20, $100      | `21cc4c13a97e4fb5b0a400fa69fc7f16` | `hi@yutakobayashi.com` |
+
+One policy holds every threshold, so each crossing sends one email. The
+thresholds catch the start of paid usage ($1), higher than expected usage ($5,
+$20), and runaway or abusive usage ($100).
+
+The policy was created through the Alerting API on 2026-06-22 as one of three
+single-threshold policies ($1, $5, $20). On 2026-12-18 each of them gained
+extra thresholds at 2x, 5x, and 10x of its own amount, which sent duplicate
+emails at overlapping amounts. The $5 and $20 policies were deleted and the $1
+policy was kept with the thresholds above.
 
 ## Related Usage Alerts
 
