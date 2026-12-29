@@ -101,7 +101,7 @@ locals {
     }
     # rua is Cloudflare DMARC Management, enabled in the dashboard.
     dmarc = {
-      content = "\"v=DMARC1; p=none; rua=mailto:ace1a5fb77eb4ce0a70e8f5d47dcff27@dmarc-reports.cloudflare.net;\""
+      content = "\"v=DMARC1; p=reject; rua=mailto:ace1a5fb77eb4ce0a70e8f5d47dcff27@dmarc-reports.cloudflare.net;\""
       name    = "_dmarc.yutakobayashi.com"
       proxied = false
       type    = "TXT"
